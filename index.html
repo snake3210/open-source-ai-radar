@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源 AI 專案情報站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#172c27;font:16px/1.65 system-ui,sans-serif}header{background:#12352d;color:#fff;padding:56px 0 48px}header p{color:#c5e2d4}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:0}h2,h3,p{margin:0 0 .65rem}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}main{padding:28px 0 56px}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin-bottom:22px}.field{display:grid;gap:4px}.search{flex:1;min-width:220px}input,select{font:inherit;color:inherit;padding:8px;border:1px solid #80958c;border-radius:6px;background:white}input[type=checkbox]{accent-color:#146148}.check{padding:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:15px}article,#status:not(:empty){background:white;border:1px solid #d1ded7;border-radius:12px;padding:20px}article h3{overflow-wrap:anywhere}a{color:#096446;text-underline-offset:3px}dt{font-weight:700}dd{margin:0 0 8px;overflow-wrap:anywhere}dl{margin-bottom:0}.mark{color:#305b24;font-weight:700}.muted{color:#465e54}footer{border-top:1px solid #d1ded7;padding:16px 0}
+</style>
+<header><div class="wrap"><h1>開源 AI 專案情報站</h1><p>GitHub Trending × Hugging Face 每週精選</p></div></header>
+<main class="wrap">
+<div class="controls">
+<label class="field">週報期別<select id="issue"></select></label>
+<label class="field search">搜尋所有期別的專案<input type="search" id="query" placeholder="專案名稱、功能或應用情境"></label>
+<label class="check"><input type="checkbox" id="test"> 只看值得親自測試</label>
+</div>
+<h2 id="edition">最新週報</h2><p id="status" role="status">讀取週報中…</p><div class="grid" id="cards"></div>
+</main>
+<footer><div class="wrap"><a href="https://github.com/snake3210/open-source-ai-radar">GitHub 儲存庫</a> · 每週一更新（台灣時間）</div></footer>
+<script>
+const issue = document.querySelector('#issue');
+const query = document.querySelector('#query');
+const test = document.querySelector('#test');
+const status = document.querySelector('#status');
+const edition = document.querySelector('#edition');
+const cards = document.querySelector('#cards');
+let reports = [];
+function element(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+function card(project, date) {
+  const article = element('article', '');
+  const heading = element('h3', '');
+  const url = new URL(project.url);
+  const name = element(url.protocol === 'https:' ? 'a' : 'span', project.name);
+  if (name.tagName === 'A') name.href = url.href;
+  heading.append(name);
+  article.append(heading, element('p', date + (project.update ? ' · 專案更新' : '')));
+  if (project.recommended) {
+    const badge = element('p', '⭐ 值得親自測試');
+    badge.className = 'mark';
+    article.append(badge);
+  }
+  const facts = element('dl', '');
+  for (const [label, value] of [
+    ['熱門程度', project.popularity], ['功能', project.summary],
+    ['實際應用', project.useCase], ['安裝難度', project.difficulty],
+    ['硬體需求', project.hardware], ['試用建議', project.tryIt],
+    ['更新內容', project.update]
+  ]) {
+    if (value) facts.append(element('dt', label), element('dd', value));
+  }
+  article.append(facts);
+  return article;
+}
+function render() {
+  cards.replaceChildren();
+  const keyword = query.value.trim().toLocaleLowerCase();
+  issue.disabled = !!keyword || !reports.length;
+  const selected = reports.find(report => report.date === issue.value);
+  edition.textContent = keyword ? '跨期搜尋' : selected ? selected.date + ' 週報' : '最新週報';
+  if (!reports.length) {
+    status.textContent = '首期預定於 2026 年 12 月 7 日發布。';
+    return;
+  }
+  const editions = keyword ? reports : [selected];
+  for (const report of editions) {
+    for (const project of report.projects) {
+      if (test.checked && !project.recommended) continue;
+      if (keyword && !Object.values(project).join(' ').toLocaleLowerCase().includes(keyword)) continue;
+      cards.append(card(project, report.date));
+    }
+  }
+  status.textContent = cards.childElementCount
+    ? ''
+    : (!keyword && !test.checked && selected.note) || '沒有符合條件的專案。';
+}
+issue.addEventListener('change', render);
+query.addEventListener('input', render);
+test.addEventListener('change', render);
+fetch('./reports.json', {cache:'no-cache'})
+  .then(response => {
+    if (!response.ok) throw new Error('Unable to load reports');
+    return response.json();
+  })
+  .then(data => {
+    reports = data.sort((a,b) => b.date.localeCompare(a.date));
+    for (const report of reports) issue.add(new Option(report.date, report.date));
+    render();
+  })
+  .catch(() => {
+    status.textContent = '目前無法載入週報，請稍後重新整理。';
+  });
+</script>
+</html>
