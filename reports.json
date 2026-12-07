@@ -1,2 +1,68 @@
 [
+  {
+    "date": "2026-12-07",
+    "note": "2026-12-07 查詢。GitHub 週榜未能取得，GitHub 熱度採日榜。Hugging Face 按讚數為查詢時累計值。",
+    "projects": [
+      {
+        "name": "OpenUI",
+        "url": "https://github.com/thesysdev/openui",
+        "popularity": "GitHub Trending 日榜新增 1,055 星，2026-12-07 查詢",
+        "summary": "MIT。用預先定義的元件把模型輸出即時轉成表格、表單與圖表。",
+        "useCase": "把範例專案清單轉成可操作的篩選表單。",
+        "difficulty": "低（官方 Playground）；中（接到既有前端與模型端點）。",
+        "hardware": "Playground 用瀏覽器。自架前端的 RAM／VRAM 最低值未確認。使用預先寫好的輸出可獨立測試渲染，串模型時需求依端點而定。",
+        "recommended": true,
+        "tryIt": "先在 Playground 用假資料做一個含表格與下拉選單的畫面，確認元件能否符合自己的版面。",
+        "update": ""
+      },
+      {
+        "name": "Chrome DevTools MCP",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "popularity": "GitHub Trending 日榜新增 405 星，2026-12-07 查詢",
+        "summary": "Apache-2.0。讓開發助理讀取 Chrome 的主控台與效能資料。",
+        "useCase": "在自己的測試網站追查空白頁的主控台錯誤。",
+        "difficulty": "低。官方要求 Node.js LTS、npm 和最新版穩定版 Chrome 或更新版本，並需支援 MCP 的用戶端。",
+        "hardware": "官方未列最低 RAM／VRAM。MCP 工具本身未列模型 API 金鑰需求，助理服務另計。",
+        "recommended": true,
+        "tryIt": "用自己的測試頁重現一個已知 JavaScript 錯誤，再比對助理找到的訊息與 Chrome 主控台。",
+        "update": ""
+      },
+      {
+        "name": "oMLX",
+        "url": "https://github.com/jundot/omlx",
+        "popularity": "GitHub Trending 日榜新增 307 星，2026-12-07 查詢",
+        "summary": "Apache-2.0。為 Apple Silicon 提供本機模型推論、請求批次處理與 SSD 快取。",
+        "useCase": "把多份公開文件的摘要請求交給同一台 Mac 上的推論服務。",
+        "difficulty": "低（下載官方 macOS DMG）；中（配置模型與快取）。",
+        "hardware": "需 Apple Silicon Mac。統一記憶體與 SSD 空間取決於模型和快取。地端推論不需外部模型 API 金鑰。",
+        "recommended": false,
+        "tryIt": "",
+        "update": ""
+      },
+      {
+        "name": "Qwen4-35B-A3B",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "popularity": "Hugging Face Models 熱門列表顯示約 5,830 個讚（累計），2026-12-07 查詢",
+        "summary": "模型卡標示 Apache-2.0。接受圖文輸入，可透過 API 或以 vLLM、SGLang 等框架自架。",
+        "useCase": "用公開文件截圖測試模型能否正確整理表格欄位。",
+        "difficulty": "高（自架原版，需配置推論框架）；使用代管 API 可降低門檻。",
+        "hardware": "最低 RAM／VRAM 未確認。部署時依權重精度、推論框架、上下文與批次量配置 GPU。代管端點的金鑰及費用依供應商而定。",
+        "recommended": false,
+        "tryIt": "",
+        "update": ""
+      },
+      {
+        "name": "Audio-FC",
+        "url": "https://huggingface.co/datasets/LiquidAI/audio-fc",
+        "popularity": "Hugging Face Datasets 熱門列表顯示 131 個讚（累計），2026-12-07 查詢",
+        "summary": "CC BY 4.0。用來評估模型能否從語音判斷應呼叫的工具與參數。",
+        "useCase": "比較兩種語音助理對同一批語音請求的工具呼叫正確率。",
+        "difficulty": "低（瀏覽資料）；中（串接模型與評測）。",
+        "hardware": "瀏覽資料不需 GPU 或模型 API。評測的 RAM／VRAM 或金鑰需求取決於所選模型與端點。",
+        "recommended": false,
+        "tryIt": "",
+        "update": ""
+      }
+    ]
+  }
 ]
