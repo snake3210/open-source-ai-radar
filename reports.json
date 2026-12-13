@@ -64,5 +64,59 @@
         "update": ""
       }
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "note": "12 月 14 日查詢。GitHub 週榜未能取得，GitHub 熱度採日榜新增星數。Hugging Face 為查詢時顯示的累計讚數。",
+    "projects": [
+      {
+        "name": "llmfit",
+        "url": "https://github.com/AlexsJones/llmfit",
+        "popularity": "GitHub Trending 日榜新增 193 星，2026-12-14 查詢",
+        "summary": "MIT。掃描 CPU、RAM、GPU 和 VRAM，按硬體條件與量化版本推薦可嘗試的地端模型。",
+        "useCase": "在下載大型模型前，先用現有電腦縮小候選範圍。",
+        "difficulty": "低。使用官方發行的執行檔或依 README 安裝。",
+        "hardware": "官方最低 RAM／VRAM 未確認。掃描硬體與查看建議不需專用 GPU 或模型 API。實際跑模型的資源依候選模型而定。",
+        "recommended": true,
+        "tryIt": "先列出前 3 個適合現有電腦的模型，再挑一個比較工具估計和實際載入的記憶體。",
+        "update": ""
+      },
+      {
+        "name": "Granite Docling V2",
+        "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "popularity": "Hugging Face 精選 Space 顯示 162 讚，2026-12-14 查詢",
+        "summary": "Apache-2.0。IBM 於 11 月 30 日發布 500M 和 2B 版本，可將頁面轉成保留表格、公式與閱讀順序的結構化文件。",
+        "useCase": "把公開的掃描表格轉成可供搜尋與擷取欄位的資料。",
+        "difficulty": "低（官方 Playground）；中（用 Docling 或 Transformers 自架）。",
+        "hardware": "官方最低 RAM／VRAM 未確認。瀏覽器試用不需本機 GPU。自架可用一般推論框架，Apple Silicon 支援 MLX-VLM。地端推論不需外部模型 API。",
+        "recommended": true,
+        "tryIt": "拿一頁有合併儲存格的公開表格，查看欄列和段落順序是否保留。",
+        "update": ""
+      },
+      {
+        "name": "Cohere Transcribe 2.0 Nano",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+        "popularity": "Hugging Face Models 熱門列表顯示 526 讚，2026-12-14 查詢",
+        "summary": "Apache-2.0。450M 參數的語音辨識模型，可把音檔轉成逐字稿。",
+        "useCase": "以公開訪談短片建立可搜尋的文字索引，人工檢查專有名詞。",
+        "difficulty": "中。依模型卡設定 Transformers、音訊處理與模型權重。",
+        "hardware": "最低 RAM／VRAM 未確認，資源依音檔長度與精度而異。地端推論不需外部模型 API。",
+        "recommended": false,
+        "tryIt": "",
+        "update": ""
+      },
+      {
+        "name": "Unlimited-SVG",
+        "url": "https://huggingface.co/baidu/Unlimited-SVG",
+        "popularity": "Hugging Face Models 熱門列表約 3,240 讚，精選 Space 315 讚，2026-12-14 查詢",
+        "summary": "MIT。百度於 12 月 1 日發布，可把點陣圖片重繪為可編輯的 SVG。",
+        "useCase": "把自製流程圖草稿轉成可在向量編輯器調整的圖形。",
+        "difficulty": "低（官方列出的 Space）；高（官方地端流程需配置 Linux、驅動與推論工具）。",
+        "hardware": "官方地端流程列 x86-64 Linux、相容 NVIDIA 驅動與支援 BF16 的 GPU。最低 RAM／VRAM 未確認。地端推論不需外部模型 API。",
+        "recommended": false,
+        "tryIt": "",
+        "update": ""
+      }
+    ]
   }
 ]
